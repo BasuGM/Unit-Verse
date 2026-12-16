@@ -1,7 +1,9 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { DEFAULT_THEME, THEME_STORAGE_KEY } from "@/lib/theme";
+
+const themeEvent = "unitverse-theme";
 
 type ThemeContextValue = {
   theme: string | undefined;
@@ -12,6 +14,20 @@ const ThemeContext = createContext<ThemeContextValue>({
   theme: undefined,
   setTheme: () => {},
 });
+
+function readTheme(): string {
+  return localStorage.getItem(THEME_STORAGE_KEY) || DEFAULT_THEME;
+}
+
+function subscribe(onStoreChange: () => void) {
+  const onChange = () => onStoreChange();
+  window.addEventListener("storage", onChange);
+  window.addEventListener(themeEvent, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(themeEvent, onChange);
+  };
+}
 
 function resolvedTheme(theme: string): "light" | "dark" {
   if (theme === "system") {
@@ -27,38 +43,26 @@ function applyTheme(theme: string) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<string | undefined>(undefined);
+  const theme = useSyncExternalStore(subscribe, readTheme, () => undefined);
 
   useEffect(() => {
-    const read = () => localStorage.getItem(THEME_STORAGE_KEY) || DEFAULT_THEME;
-    setThemeState(read());
-
-    const onStorage = (event: StorageEvent) => {
-      if (event.key !== THEME_STORAGE_KEY) return;
-      const next = event.newValue || DEFAULT_THEME;
-      setThemeState(next);
-      applyTheme(next);
-    };
-    const onScheme = () => {
-      if ((localStorage.getItem(THEME_STORAGE_KEY) || DEFAULT_THEME) === "system") applyTheme("system");
-    };
+    if (!theme) return;
+    applyTheme(theme);
+    if (theme !== "system") return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    window.addEventListener("storage", onStorage);
+    const onScheme = () => applyTheme("system");
     media.addEventListener("change", onScheme);
-    return () => {
-      window.removeEventListener("storage", onStorage);
-      media.removeEventListener("change", onScheme);
-    };
-  }, []);
+    return () => media.removeEventListener("change", onScheme);
+  }, [theme]);
 
   const setTheme = useCallback((next: string) => {
-    setThemeState(next);
     localStorage.setItem(THEME_STORAGE_KEY, next);
     const style = document.createElement("style");
     style.appendChild(document.createTextNode("*,*::before,*::after{transition:none!important}"));
     document.head.appendChild(style);
     applyTheme(next);
     window.getComputedStyle(document.body);
+    window.dispatchEvent(new Event(themeEvent));
     requestAnimationFrame(() => style.remove());
   }, []);
 
