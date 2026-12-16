@@ -1,0 +1,87 @@
+import type { Category } from "../types";
+import { u } from "../define";
+
+export const storage: Category = {
+  id: "digital-storage",
+  name: "Digital storage",
+  description: "Bits, decimal bytes and binary bytes, kept in separate groups.",
+  icon: "storage",
+  group: "digital",
+  tags: ["digital"],
+  canonicalUnitId: "bit",
+  inputMode: "decimal",
+  domain: { minCanonical: "0", message: "Storage cannot be negative" },
+  defaultInput: { unitId: "MB", value: "1" },
+  presets: [
+    { unitId: "B", value: "1" },
+    { unitId: "MB", value: "1" },
+    { unitId: "MiB", value: "1" },
+    { unitId: "GB", value: "1" },
+  ],
+  related: ["data-transfer", "number-systems"],
+  notes: [
+    {
+      title: "Decimal and binary prefixes",
+      body: "kB, MB and GB are powers of 1 000. KiB, MiB and GiB are powers of 1 024. A byte is exactly 8 bits. MB and Mb are not the same unit.",
+    },
+  ],
+  units: [
+    u({ id: "bit", name: "Bit", symbol: "bit", factor: "1", system: "bit", aliases: ["bit", "bits"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "kbit", name: "Kilobit", symbol: "kbit", factor: "1000", system: "bit", aliases: ["kilobit", "kb"], sourceId: "iec-80000-13" }),
+    u({ id: "Mbit", name: "Megabit", symbol: "Mbit", factor: "1e6", system: "bit", aliases: ["megabit", "Mb"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "Gbit", name: "Gigabit", symbol: "Gbit", factor: "1e9", system: "bit", aliases: ["gigabit", "Gb"], sourceId: "iec-80000-13" }),
+    u({ id: "B", name: "Byte", symbol: "B", factor: "8", system: "decimal", aliases: ["byte", "bytes"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "kB", name: "Kilobyte", symbol: "kB", factor: "8000", system: "decimal", aliases: ["kilobyte"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "MB", name: "Megabyte", symbol: "MB", factor: "8e6", system: "decimal", aliases: ["megabyte"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "GB", name: "Gigabyte", symbol: "GB", factor: "8e9", system: "decimal", aliases: ["gigabyte"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "TB", name: "Terabyte", symbol: "TB", factor: "8e12", system: "decimal", aliases: ["terabyte"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "PB", name: "Petabyte", symbol: "PB", factor: "8e15", system: "decimal", aliases: ["petabyte"], sourceId: "iec-80000-13" }),
+    u({ id: "EB", name: "Exabyte", symbol: "EB", factor: "8e18", system: "decimal", aliases: ["exabyte"], sourceId: "iec-80000-13" }),
+    u({ id: "KiB", name: "Kibibyte", symbol: "KiB", factor: "8192", system: "binary", aliases: ["kibibyte"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "MiB", name: "Mebibyte", symbol: "MiB", factor: "8388608", system: "binary", aliases: ["mebibyte"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "GiB", name: "Gibibyte", symbol: "GiB", factor: "8589934592", system: "binary", aliases: ["gibibyte"], common: true, sourceId: "iec-80000-13" }),
+    u({ id: "TiB", name: "Tebibyte", symbol: "TiB", factor: "8796093022208", system: "binary", aliases: ["tebibyte"], sourceId: "iec-80000-13" }),
+    u({ id: "PiB", name: "Pebibyte", symbol: "PiB", factor: "9007199254740992", system: "binary", aliases: ["pebibyte"], sourceId: "iec-80000-13" }),
+    u({ id: "EiB", name: "Exbibyte", symbol: "EiB", factor: "9223372036854775808", system: "binary", aliases: ["exbibyte"], sourceId: "iec-80000-13" }),
+  ],
+};
+
+export const transfer: Category = {
+  id: "data-transfer",
+  name: "Data transfer",
+  description: "Bit rates and byte rates, decimal and binary.",
+  icon: "transfer",
+  group: "digital",
+  tags: ["digital"],
+  canonicalUnitId: "bps",
+  inputMode: "decimal",
+  domain: { minCanonical: "0", message: "A rate cannot be negative here" },
+  defaultInput: { unitId: "Mbps", value: "100" },
+  presets: [
+    { unitId: "Mbps", value: "10" },
+    { unitId: "Mbps", value: "100" },
+    { unitId: "MBps", value: "1" },
+    { unitId: "Gbps", value: "1" },
+  ],
+  related: ["digital-storage"],
+  notes: [
+    {
+      title: "Bits and bytes",
+      body: "Mbps is megabits per second. MB/s is megabytes per second, exactly eight times larger. Network speeds are usually quoted in bits.",
+    },
+  ],
+  units: [
+    u({ id: "bps", name: "Bit per second", symbol: "bit/s", factor: "1", system: "bit", aliases: ["bps", "b/s"], common: true }),
+    u({ id: "kbps", name: "Kilobit per second", symbol: "kbit/s", factor: "1000", system: "bit", aliases: ["kbps"], common: true }),
+    u({ id: "Mbps", name: "Megabit per second", symbol: "Mbit/s", factor: "1e6", system: "bit", aliases: ["mbps", "Mbps"], common: true }),
+    u({ id: "Gbps", name: "Gigabit per second", symbol: "Gbit/s", factor: "1e9", system: "bit", aliases: ["gbps"], common: true }),
+    u({ id: "Tbps", name: "Terabit per second", symbol: "Tbit/s", factor: "1e12", system: "bit", aliases: ["tbps"] }),
+    u({ id: "Bps", name: "Byte per second", symbol: "B/s", factor: "8", system: "decimal", aliases: ["byte per second"], common: true }),
+    u({ id: "kBps", name: "Kilobyte per second", symbol: "kB/s", factor: "8000", system: "decimal", aliases: ["kb/s", "kBps"] }),
+    u({ id: "MBps", name: "Megabyte per second", symbol: "MB/s", factor: "8e6", system: "decimal", aliases: ["MB/s", "megabyte per second"], common: true }),
+    u({ id: "GBps", name: "Gigabyte per second", symbol: "GB/s", factor: "8e9", system: "decimal", aliases: ["GB/s"], common: true }),
+    u({ id: "KiBps", name: "Kibibyte per second", symbol: "KiB/s", factor: "8192", system: "binary", aliases: ["KiB/s"] }),
+    u({ id: "MiBps", name: "Mebibyte per second", symbol: "MiB/s", factor: "8388608", system: "binary", aliases: ["MiB/s"], common: true }),
+    u({ id: "GiBps", name: "Gibibyte per second", symbol: "GiB/s", factor: "8589934592", system: "binary", aliases: ["GiB/s"] }),
+  ],
+};
