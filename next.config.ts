@@ -5,7 +5,8 @@ import type { NextConfig } from "next";
  * from the domain root. Project sites set PAGES_BASE_PATH=/Unit-Verse
  * (see .github/workflows/pages.yml).
  */
-const basePath = (process.env.PAGES_BASE_PATH ?? "").replace(/\/$/, "");
+const rawBasePath = (process.env.PAGES_BASE_PATH ?? "").replace(/\/$/, "");
+const basePath = rawBasePath === "." ? "" : rawBasePath;
 
 const nextConfig: NextConfig = {
   output: "export",
